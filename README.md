@@ -2,7 +2,7 @@
 
 **HyperText Transfer Protocol Conjugate** (httpc) is a colony.technology research product: an intent-aware, privacy-oriented transport design for human and agent operations.
 
-**Source provenance:** [httpc.md](httpc.md) is the owner's complete, unedited concept. The original proposal and this engineering specification are separate records.
+**Source provenance:** [httpc.md](httpc.md) is the owner's complete concept, unedited except that product names were lowercased on 22 November 2026. The original proposal and this engineering specification are separate records.
 
 ## Product thesis
 
@@ -22,7 +22,7 @@ A passing check demonstrates these properties **inside the declared fixture only
 
 ## Documentation
 
-- [httpc.md](httpc.md): original concept, preserved whole; statements headed “guarantee” are proposals for investigation, not accepted verification.
+- [httpc.md](httpc.md): original concept, preserved whole except for lowercased product names; statements headed “guarantee” are proposals for investigation, not accepted verification.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): layers, precise threat model, protocol compatibility and milestones.
 - [docs/CLAIMS.md](docs/CLAIMS.md): what is observed, what is a specification, what requires proof.
 - [src/seam.mjs](src/seam.mjs): bounded operation-signature reference.
