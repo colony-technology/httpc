@@ -1,6 +1,6 @@
-# HTTPC claim register / 2026-11-21
+# httpc claim register / 2026-11-21
 
-The original author proposal is preserved in `HTTPC.md`; this table gives every public statement an evidence category.
+The original author proposal is preserved in `httpc.md`; this table gives every public statement an evidence category.
 
 | Claim | Status | Required external gate |
 |---|---|---|
@@ -14,6 +14,6 @@ The original author proposal is preserved in `HTTPC.md`; this table gives every 
 | Forward secrecy, secure zeroization, no persistent identifiers | Proposed controls | Authenticated ephemeral channel, memory lifecycle audit, metadata controls |
 | Post-quantum ML-KEM hybrid operation | Roadmap only | Deployed standard implementation, interoperability and downgrade tests |
 | Quantum-token/no-cloning physical root | Research only | Hardware experiments, formal protocol |
-| Production HTTPC network, browser upgrade and VPN replacement | Product direction | Working transport, deployment/compatibility measurements and external security audit |
+| Production httpc network, browser upgrade and VPN replacement | Product direction | Working transport, deployment/compatibility measurements and external security audit |
 
 **Release wording:** “intent-aware private transport research, with executable operation-bound authorization reference.” The design aims to reduce linkability and agent credential exposure. Claims of mathematically guaranteed anonymity, universal anti-amplification, physical quantum security or standards compliance await proof.

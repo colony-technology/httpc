@@ -1,13 +1,13 @@
-# HTTPC — The Next-Generation Internet Protocol
+# httpc — The Next-Generation Internet Protocol
 ## Physics-Native Security, Privacy, and Identity Protection
 
 ---
 
 ## Executive Summary
 
-**HTTPC** (HyperText Transfer Protocol **C**onjugate) is a fundamental redesign of internet transport built from first principles of gauge theory, topology, and cryptographic authorization. It replaces the trust-based assumptions of HTTPS/VPNs with **mathematical guarantees** derived from physical primitives: dipole identity masking, anti-amplification transport, ephemeral session generators, topological mixing, and semantic authorization seams.
+**httpc** (HyperText Transfer Protocol **C**onjugate) is a fundamental redesign of internet transport built from first principles of gauge theory, topology, and cryptographic authorization. It replaces the trust-based assumptions of HTTPS/VPNs with **mathematical guarantees** derived from physical primitives: dipole identity masking, anti-amplification transport, ephemeral session generators, topological mixing, and semantic authorization seams.
 
-| Legacy Model | HTTPC Model |
+| Legacy Model | httpc Model |
 |--------------|-------------|
 | Trust intermediaries (CAs, VPNs, proxies) | Trust physics (gauge fields, topology, no-cloning) |
 | Persistent identity (IP, cookies, fingerprints) | Ephemeral dipole identity (self-destructing per session) |
@@ -23,7 +23,7 @@
 
 **Problem**: In HTTPS/TLS, the network observes a clear identity monopole — client IP, SNI, certificates, cookies. Every middlebox (CDN, ISP, firewall) sees the complete identity.
 
-**HTTPC Solution**: Identity is split into a **dipole field** across client and server.
+**httpc Solution**: Identity is split into a **dipole field** across client and server.
 
 ```
 Client holds:  +q_session (ephemeral secret)
@@ -40,11 +40,11 @@ Network measures:  ∮ E·dl = +q + (-q) = 0
 
 **Problem**: DNS, HTTP redirects, CDN referrals, and TLS renegotiation create branching amplification (R0 > 1). A single request spawns many observable lookups — enabling traffic analysis, fingerprinting, and censorship.
 
-**HTTPC Solution**: **Identity matrix transport** — exactly one request, exactly one response.
+**httpc Solution**: **Identity matrix transport** — exactly one request, exactly one response.
 
 ```
 Legacy:    M @ state = state'   (amplification matrix, R0 > 1)
-HTTPC:     I @ state = state    (identity matrix, R0 ≡ 1.0)
+httpc:     I @ state = state    (identity matrix, R0 ≡ 1.0)
 ```
 
 - **Zero DNS chains**: Direct IP + encrypted SNI (no resolver observation)
@@ -56,7 +56,7 @@ HTTPC:     I @ state = state    (identity matrix, R0 ≡ 1.0)
 
 **Problem**: Persistent identifiers (IP, MAC, TLS session tickets, cookies, fingerprinting vectors) enable long-term correlation and surveillance.
 
-**HTTPC Solution**: **Fresh generator per session**, mathematically self-destructing.
+**httpc Solution**: **Fresh generator per session**, mathematically self-destructing.
 
 ```
 Generator Gen(q, L):
@@ -74,7 +74,7 @@ Generator Gen(q, L):
 
 **Problem**: Static routing (BGP, fixed VPN tunnels, Tor circuits) creates stable topological invariants (winding numbers) that enable correlation, traffic analysis, and deanonymization.
 
-**HTTPC Solution**: **Per-request randomized topology** with zero winding.
+**httpc Solution**: **Per-request randomized topology** with zero winding.
 
 ```
 Per-request path:  Entry(q) → Mix(q) → Exit(q)
@@ -89,11 +89,11 @@ Path rotation:     Fresh random walk every request
 
 ---
 
-## Semantic Authorization Layer (Pricklypair Integration)
+## Semantic Authorization Layer (pricklypair Integration)
 
 ### North/South/Seam Architecture
 
-Every HTTPC request carries a **semantic seam** — a mathematical proof that the caller's intent matches the executed effect.
+Every httpc request carries a **semantic seam** — a mathematical proof that the caller's intent matches the executed effect.
 
 ```
 North (Caller Intent):     I(b) = "Transfer 0.05 BTC to address X"
@@ -140,13 +140,13 @@ Verification:       Check h, policy, nonce, audience, replay, revocation
 
 ---
 
-## Protocol Specification: HTTPC/1.0
+## Protocol Specification: httpc/1.0
 
 ### Request Structure
 
 ```
-HTTPC-REQUEST:
-  version: "HTTPC/1.0"
+httpc-REQUEST:
+  version: "httpc/1.0"
   session_id: H(q_session || timestamp)           # 32 bytes
   generator: { q: ephemeral_scalar, L: 65536 }    # self-destructing
   path_key: H(q_session || "path")                # mixnet routing
@@ -172,8 +172,8 @@ HTTPC-REQUEST:
 ### Response Structure
 
 ```
-HTTPC-RESPONSE:
-  version: "HTTPC/1.0"
+httpc-RESPONSE:
+  version: "httpc/1.0"
   session_id: (echo)
   seam: {
     effect_hash: H(E(response))
@@ -186,7 +186,7 @@ HTTPC-RESPONSE:
 
 ```
 ENTRY NODE:
-  Input:  HTTPC-REQUEST (encrypted to Exit via session key)
+  Input:  httpc-REQUEST (encrypted to Exit via session key)
   Action: Strip outer layer, forward to Mix
   Key:    H(q_session || "entry")
 
@@ -207,7 +207,7 @@ PATH ROTATION: Fresh random path every request (winding = 0)
 
 ## Why This Obsoletes VPNs
 
-| VPN Architecture | HTTPC Architecture |
+| VPN Architecture | httpc Architecture |
 |------------------|-------------------|
 | **Trusted tunnel** to single provider | **Trustless physics** — no intermediary |
 | **Provider sees all traffic** | **No party sees both ends** (3-hop mixnet) |
@@ -216,13 +216,13 @@ PATH ROTATION: Fresh random path every request (winding = 0)
 | **DNS leaks, split-tunnel risks** | **Zero DNS** — direct IP + encrypted SNI |
 | **Single jurisdiction** | **Global mixnet** — no single legal exposure |
 
-**VPN = trusted intermediary. HTTPC = trustless mathematical guarantees.**
+**VPN = trusted intermediary. httpc = trustless mathematical guarantees.**
 
 ---
 
 ## Attack Resistance Matrix
 
-| Threat Class | Legacy Vulnerability | HTTPC Guarantee |
+| Threat Class | Legacy Vulnerability | httpc Guarantee |
 |--------------|---------------------|-----------------|
 | **Traffic Analysis** | R0 > 1 reveals topology | R0 ≡ 1.0, winding = 0, no amplification |
 | **Identity Correlation** | Persistent IP/fingerprint | Ephemeral dipole, self-destructing generator |
@@ -239,7 +239,7 @@ PATH ROTATION: Fresh random path every request (winding = 0)
 
 ## Post-Quantum Readiness
 
-HTTPC is designed for cryptographic agility from day one:
+httpc is designed for cryptographic agility from day one:
 
 | Layer | Classical (Today) | Post-Quantum (Ready) |
 |-------|-------------------|---------------------|
@@ -249,13 +249,13 @@ HTTPC is designed for cryptographic agility from day one:
 | **Physical Factors** | FIDO2 / Passkey | Quantum tokens (Route B), QSS (Route C), Entanglement (Route D) |
 | **Authorization** | Classical monotone policies | Quantum-access compilation (graph coloring of disjoint winners) |
 
-The **quantum access compiler** (from Pricklypair research) partitions any authorization policy into no-cloning-compatible quantum sectors — enabling seamless upgrade when quantum hardware is available.
+The **quantum access compiler** (from pricklypair research) partitions any authorization policy into no-cloning-compatible quantum sectors — enabling seamless upgrade when quantum hardware is available.
 
 ---
 
 ## Deployment Model
 
-### Self-Hosted Universal Worker (Pricklypair Model)
+### Self-Hosted Universal Worker (pricklypair Model)
 
 - **Operator-controlled**: Runs on your infrastructure (Cloudflare Workers, Fly.io, bare metal, home server)
 - **No central key vault**: Long-term secrets never leave your device
@@ -264,24 +264,24 @@ The **quantum access compiler** (from Pricklypair research) partitions any autho
 
 ### Client Integration
 
-- **Browser Extension**: Chromium, Firefox, Safari — seamless HTTPC upgrade
+- **Browser Extension**: Chromium, Firefox, Safari — seamless httpc upgrade
 - **CLI**: `httpc request --intent "pay 0.05 BTC to addr" --policy "user AND device"`
 - **API**: REST/gRPC for service integration
 - **Mobile**: iOS/Android via platform passkeys
 
 ### Migration Path
 
-1. **Phase 1**: HTTPC as privacy layer alongside HTTPS (dual-stack)
-2. **Phase 2**: Native HTTPC services (payments, messaging, identity)
-3. **Phase 3**: HTTPC-native internet — HTTPS becomes legacy compat
+1. **Phase 1**: httpc as privacy layer alongside HTTPS (dual-stack)
+2. **Phase 2**: Native httpc services (payments, messaging, identity)
+3. **Phase 3**: httpc-native internet — HTTPS becomes legacy compat
 
 ---
 
 ## Security Theorems (Formally Verifiable)
 
-1. **Identity Masking Theorem**: No polynomial-time network observer can distinguish HTTPC traffic from random noise without possessing both dipole halves.
+1. **Identity Masking Theorem**: No polynomial-time network observer can distinguish httpc traffic from random noise without possessing both dipole halves.
 
-2. **Anti-Amplification Theorem**: In HTTPC, the next-generation matrix is the identity; R0 ≡ 1.0 for all network paths.
+2. **Anti-Amplification Theorem**: In httpc, the next-generation matrix is the identity; R0 ≡ 1.0 for all network paths.
 
 3. **Seam Soundness**: If q_O(I) = q_O(E) and the mirror witness verifies, then the decoded effect equals the caller's intent.
 
@@ -300,7 +300,7 @@ The **quantum access compiler** (from Pricklypair research) partitions any autho
 | `HTTPC_SPEC.md` | Complete protocol specification (this document) |
 | `httpc.py` | Reference implementation (all primitives verified) |
 | `TRISTATE_SPEC.md` | Foundational physics (gauge fields, Hilbert topology, generators) |
-| `docs/PRIMITIVE.md` | Pricklypair semantic seam formalization |
+| `docs/PRIMITIVE.md` | pricklypair semantic seam formalization |
 | `docs/PUBLIC-STATE.md` | Public coordinate system and remote socket protocol |
 | `docs/PHYSICAL-ROOT.md` | Physical factor authorization and mirror duality |
 | `docs/QUANTUM-AUTHORITY.md` | Quantum access compilation and no-cloning boundaries |
@@ -313,7 +313,7 @@ The **quantum access compiler** (from Pricklypair research) partitions any autho
 # Verify core primitives
 python3 httpc.py
 
-# Expected output: ALL HTTPC VERIFICATIONS PASSED
+# Expected output: ALL httpc VERIFICATIONS PASSED
 # [1] Ephemeral Generator  →  self-destructing at L
 # [2] Dipole Identity      →  complete field = 0
 # [3] Topological Mixnet   →  winding = 0, no amplification
@@ -339,7 +339,7 @@ python3 httpc.py
 
 ## Conclusion
 
-HTTPC is not "HTTPS with privacy features." It is a **new protocol physics** — the first internet transport where:
+httpc is not "HTTPS with privacy features." It is a **new protocol physics** — the first internet transport where:
 
 - **Identity is a relation**, not an attribute (dipole masking)
 - **Amplification is mathematically impossible** (R0 ≡ 1.0)
@@ -348,10 +348,10 @@ HTTPC is not "HTTPS with privacy features." It is a **new protocol physics** —
 - **Authorization is explicit and verified** (semantic seams + physical roots)
 - **Quantum readiness is native** (no-cloning compilation built-in)
 
-**The internet was built on trust. HTTPC builds it on physics.**
+**The internet was built on trust. httpc builds it on physics.**
 
 ---
 
-*HTTPC — The Next-Generation Internet Protocol*
+*httpc — The Next-Generation Internet Protocol*
 *Physics-native security. Mathematical privacy. Human-centric authorization.*
 *Built from first principles. Impossible made standard.*

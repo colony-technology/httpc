@@ -45,7 +45,7 @@ export function makePacket({intent, raw_operation, audience, receiver, policy, e
       typeof receiver !== 'string' || receiver.length < 1 || receiver.length > 150 ||
       !/^[a-f0-9]{32}$/.test(nonce) || !Number.isSafeInteger(expires))
     reject('Invalid request envelope');
-  return {version:'HTTPC/0.1-seam-fixture',intent,raw_operation,effect,
+  return {version:'httpc/0.1-seam-fixture',intent,raw_operation,effect,
     intent_sha256:digest(intent),effect_sha256:digest(effect),raw_sha256:digest(raw_operation),
     audience,receiver,policy,expires,nonce};
 }
@@ -62,7 +62,7 @@ export function attest(packet, signerId, privateKey) {
 }
 export function authorize(packet, approvals, registry, {now=Math.floor(Date.now()/1000),replay=new Set(),expectedAudience,expectedReceiver}={}) {
   // Verify every meaningful field is the original canonical statement.
-  if (packet.version !== 'HTTPC/0.1-seam-fixture') reject('Version mismatch');
+  if (packet.version !== 'httpc/0.1-seam-fixture') reject('Version mismatch');
   const recomputed=makePacket(packet);
   if (canonical(packet)!==canonical(recomputed)) reject('Altered or unknown packet field');
   if (canonical(packet.intent)!==canonical(packet.effect)) reject('Intent/effect mismatch');

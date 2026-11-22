@@ -1,4 +1,4 @@
-# HTTPC architecture and verification plan
+# httpc architecture and verification plan
 
 ## Layering
 
@@ -31,7 +31,7 @@
 
 ## Product boundaries
 
-The colony website is a distribution and documentation surface. A later HTTPC transport runs under participating operators' explicit control and uses pricklypair as an independent authority provider. The company does not assume all HTTPC users need the same physical factor policy or that every recipient can be represented with one RP-bound FIDO key.
+The colony website is a distribution and documentation surface. A later httpc transport runs under participating operators' explicit control and uses pricklypair as an independent authority provider. The company does not assume all httpc users need the same physical factor policy or that every recipient can be represented with one RP-bound FIDO key.
 
 ### Key standards and research
 

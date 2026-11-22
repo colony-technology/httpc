@@ -3,7 +3,7 @@
   "version":"0.1.0",
   "private":true,
   "type":"module",
-  "description":"HTTPC protocol research and bounded authorization seam reference",
+  "description":"httpc protocol research and bounded authorization seam reference",
   "engines":{"node":">=22"},
   "scripts":{"test":"node --test test/*.test.mjs"}
 }

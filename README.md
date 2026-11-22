@@ -1,8 +1,8 @@
-# HTTPC
+# httpc
 
-**HyperText Transfer Protocol Conjugate** (HTTPC) is a colony.technology research product: an intent-aware, privacy-oriented transport design for human and agent operations.
+**HyperText Transfer Protocol Conjugate** (httpc) is a colony.technology research product: an intent-aware, privacy-oriented transport design for human and agent operations.
 
-**Source provenance:** [HTTPC.md](HTTPC.md) is the owner's complete, unedited concept. The original proposal and this engineering specification are separate records.
+**Source provenance:** [httpc.md](httpc.md) is the owner's complete, unedited concept. The original proposal and this engineering specification are separate records.
 
 ## Product thesis
 
@@ -22,7 +22,7 @@ A passing check demonstrates these properties **inside the declared fixture only
 
 ## Documentation
 
-- [HTTPC.md](HTTPC.md): original concept, preserved whole; statements headed “guarantee” are proposals for investigation, not accepted verification.
+- [httpc.md](httpc.md): original concept, preserved whole; statements headed “guarantee” are proposals for investigation, not accepted verification.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): layers, precise threat model, protocol compatibility and milestones.
 - [docs/CLAIMS.md](docs/CLAIMS.md): what is observed, what is a specification, what requires proof.
 - [src/seam.mjs](src/seam.mjs): bounded operation-signature reference.
@@ -30,8 +30,8 @@ A passing check demonstrates these properties **inside the declared fixture only
 
 ## Verification posture
 
-HTTPC should extend proven TLS/QUIC security properties while testing additional privacy and explicit intent verification, rather than replacing authentication with an identity metaphor. The dipole, winding and identity-matrix constructs are mathematical descriptions pending a network model and a security reduction.
+httpc should extend proven TLS/QUIC security properties while testing additional privacy and explicit intent verification, rather than replacing authentication with an identity metaphor. The dipole, winding and identity-matrix constructs are mathematical descriptions pending a network model and a security reduction.
 
 Present standards to build upon: TLS 1.3, QUIC, TLS Encrypted Client Hello (RFC 9849), NIST ML-KEM (FIPS 203), independent mix-network research, WebAuthn, and pricklypair's registered factor policy.
 
-**Status:** research preview / protocol specification / executable bounded seam. **Next gate:** controlled local three-relay packet trace, authenticated sender/receiver binding, replay and substitution checks, padding/latency/cover-traffic tests, an independently audited threat model and real pricklypair service adapter. No customer billing is active for HTTPC.
+**Status:** research preview / protocol specification / executable bounded seam. **Next gate:** controlled local three-relay packet trace, authenticated sender/receiver binding, replay and substitution checks, padding/latency/cover-traffic tests, an independently audited threat model and real pricklypair service adapter. No customer billing is active for httpc.
