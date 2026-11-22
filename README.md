@@ -2,7 +2,7 @@
 
 **HyperText Transfer Protocol Conjugate** (HTTPC) is a colony.technology research product: an intent-aware, privacy-oriented transport design for human and agent operations.
 
-**Source provenance:** [HTTPC.md](HTTPC.md) is the complete, unedited concept recovered from the owner-designated VPS sidecar archive `/srv/hermes-sidecar/HTTPC.zip` (member `HTTPC.md`). The Hermes credential sandbox was not accessed. The original proposal and this engineering specification are separate records.
+**Source provenance:** [HTTPC.md](HTTPC.md) is the owner's complete, unedited concept. The original proposal and this engineering specification are separate records.
 
 ## Product thesis
 
