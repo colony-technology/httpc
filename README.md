@@ -1,37 +1,40 @@
 # httpc
 
-**HyperText Transfer Protocol Conjugate** (httpc) is a colony.technology research product: an intent-aware, privacy-oriented transport design for human and agent operations.
+HyperText Transfer Protocol Conjugate.
 
-**Source provenance:** [httpc.md](httpc.md) is the owner's complete concept, unedited except that product names were lowercased on 22 November 2026. The original proposal and this engineering specification are separate records.
+Private product build: an authorized computation request enters through an encrypted relay, crosses a semantic and torsion seam, executes on a contracted Aquarius state spine, and returns a certificate that the client can check against the original operation.
 
-## Product thesis
+The original owner's concept remains in [httpc.md](httpc.md). The previous 0.1 reference remains intact under src/seam.mjs and test/.
 
-One request can state who may act, what exact effect is permitted, which witnesses must approve, which recipient may execute, and when the authority expires. The transport privacy lane proposes ephemeral sessions and independent multi-hop relays. The authorization lane integrates with [pricklypair](https://github.com/colony-technology/pricklypair), which already has working FIDO/passkey/dice checkpoints and scoped agent delegation.
+## Run
 
-This repository publishes the proposal, falsifiable security gates and a **bounded executable seam reference**. It does **not** yet ship a new network transport, VPN, anonymity network, browser extension, post-quantum handshake or production security certification.
+Node.js 22 or later, OpenSSL for the local certificate fixture. No npm dependencies.
 
-## Reproduce the implemented primitive
+    npm test
+    npm run accept
+    lean proofs/Spine.lean
+    npm run demo
 
-Install Node.js 22 or later. No package installation or credentials required.
+The demo starts two processes on loopback, obtains distinct software approvals, sends the request across both TLS sessions, verifies the returned computation and rejects replay. It removes its local keys and stops its processes at exit.
 
-`node --test test/seam.test.mjs`
+## Product components
 
-The reference performs canonical parsing of one deliberately narrow operation type, independently compares declared intent to decoded bytes, constructs a domain-/audience-/nonce-/expiry-bound transcript, checks Ed25519 approvals from distinct pre-enrolled public keys, applies an explicit factor quorum, and rejects replay.
+- Client CLI: prepare a byte-exact operation, obtain independent approvals, submit, verify offline.
+- Authority: pinned independent Ed25519 keys, quorum, operation scope, epoch, expiry and one-use nonce. The recovered pricklypair primitive supplies the exact integer torsion field, mirrored state, policy dual and semantic seam.
+- Relay: fixed-destination TLS 1.3 CONNECT. Outer TLS terminates at ingress; inner TLS terminates at the gateway. The relay cannot read the inner request.
+- Gateway: strict binary decoding, pinned trust roster, policy checks, durable one-use nonce reservation, contracted execution, independent inverse check, signed receipt.
+- Verifier: independently checks the signed request and receipt, then reconstructs the original state by inverse execution on separate Z/3 and Z/4 residue rails. A valid signature over a false result fails the computation check.
+- Proof: formal CRT reconstruction, projected gate commutation, involution, reverse execution and output uniqueness.
+- Provider pack: source, private installation and deployment instructions, container template, acceptance journey, evidence and provenance.
 
-A passing check demonstrates these properties **inside the declared fixture only**. It is not a proof of unlinkability, physical security, application-wide intent equivalence, or safe Internet transport. The fixture uses software keys and no external network.
+The initial executable workload is a bounded Z/12 controlled-swap program. It supports 3–64 registers and up to 4,096 gates, with tighter limits set by the authority configuration. The gateway exposes only the authorized compute endpoint. It is not a general proxy.
 
-## Documentation
+## Research
 
-- [httpc.md](httpc.md): original concept, preserved whole except for lowercased product names; statements headed “guarantee” are proposals for investigation, not accepted verification.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): layers, precise threat model, protocol compatibility and milestones.
-- [docs/CLAIMS.md](docs/CLAIMS.md): what is observed, what is a specification, what requires proof.
-- [src/seam.mjs](src/seam.mjs): bounded operation-signature reference.
-- [test/seam.test.mjs](test/seam.test.mjs): positive and adversarial tests.
+Aquarius A0, A14 and A18 give the mathematical bridge from a full state to an exact retained representation and from one form factor to another. httpc applies that bridge to the separation between execution and verification. See [research transfer](docs/AQUARIUS.md) and [protocol](docs/PRODUCT.md).
 
-## Verification posture
+## Status
 
-httpc should extend proven TLS/QUIC security properties while testing additional privacy and explicit intent verification, rather than replacing authentication with an identity metaphor. The dipole, winding and identity-matrix constructs are mathematical descriptions pending a network model and a security reduction.
+Private integration preview. The original full internet protocol remains the research direction. The measured local transport, exact computation checks and formal algebra have reproducible receipts. Independent provider deployment, anonymous credentials, full-tunnel MASQUE/OHTTP, traffic-shaping and correlation measurements, live physical authority integration, post-quantum interop and an external security review are separate release gates.
 
-Present standards to build upon: TLS 1.3, QUIC, TLS Encrypted Client Hello (RFC 9849), NIST ML-KEM (FIPS 203), independent mix-network research, WebAuthn, and pricklypair's registered factor policy.
-
-**Status:** research preview / protocol specification / executable bounded seam. **Next gate:** controlled local three-relay packet trace, authenticated sender/receiver binding, replay and substitution checks, padding/latency/cover-traffic tests, an independently audited threat model and real pricklypair service adapter. No customer billing is active for httpc.
+No public deployment or billing is part of this pack.

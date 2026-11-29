@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "two TLS hops, authorized result, independently verified",
+      "status": "PASS",
+      "elapsed_ms": 22.456,
+      "original_gates": 3,
+      "executed_gates": 1,
+      "output": [
+        3,
+        4,
+        2,
+        7
+      ],
+      "ingress_peer": "::1",
+      "gateway_peer": "127.0.0.1",
+      "tls": "TLSv1.3"
+    },
+    {
+      "name": "same nonce replay",
+      "status": "PASS",
+      "http_status": 409
+    },
+    {
+      "name": "one signature",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "duplicate signer",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "intent substitution",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "binary trailing byte",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "wrong audience",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "wrong receiver",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "wrong epoch",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "expired request",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "torsion substitution",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "signature substitution",
+      "status": "PASS",
+      "http_status": 403
+    },
+    {
+      "name": "service-signed false computation rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "unsigned receipt mutation rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "receipt substitution rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "gateway refuses single-factor configuration",
+      "status": "PASS"
+    },
+    {
+      "name": "one key under two authority IDs rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "relay denies alternate destination",
+      "status": "PASS"
+    },
+    {
+      "name": "untrusted relay TLS rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "untrusted gateway TLS rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "persistent replay after gateway restart",
+      "status": "PASS"
+    },
+    {
+      "name": "revocation by epoch rotation",
+      "status": "PASS"
+    },
+    {
+      "name": "exhaustive finite gate comparison",
+      "status": "PASS",
+      "cases": 20736
+    },
+    {
+      "name": "large exact contracted computation over TLS",
+      "status": "PASS",
+      "original_gates": 2001,
+      "executed_gates": 1,
+      "independent_inverse_gates": 2001
+    }
+  ],
+  "scope": "local IPv6 client/relay and IPv4 gateway; distinct TLS trust roots; software authority keys; restart of gateway listener with persistent replay directory"
+}

@@ -1,0 +1,7 @@
+
+> @colony-technology/httpc@0.2.0 demo
+> sh deploy/demo.sh
+
+[disposable demo state]
+{"audience":"aq.compute","epoch":"demo-1","executed_gates":1,"issued_at":1795996071,"nonce":"afe3a9fd962c2b695ea7089ee094f8e4","original_gates":3,"output":[3,4,2,7],"receiver":"gateway.local","request_sha256":"fdb63a722ae7dcf1e66726e8b6de299d430137315ed05535221536c191008660","schema":"httpc.aquarius.receipt.v1","torsion_sha256":"2491bad71bc2c559996d4bb33faaa8a172363ec6b19311ec94ebddcb22d5b418","wire_sha256":"c711012e85175be4b2ea1472d536c8de707385f4a10d01e34c973a9daf6bf710"}
+PASS CLI journey and replay rejection

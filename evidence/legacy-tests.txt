@@ -1,0 +1,26 @@
+
+> @colony-technology/httpc@0.2.0 test
+> node --test test/*.test.mjs
+
+✔ independent two-of-three software signatures accept exact operation (9.663875ms)
+✔ one witness is insufficient (1.107625ms)
+✔ repeat of authorized session is rejected (0.679709ms)
+✔ wrong receiver rejected even with valid signatures (0.404458ms)
+✔ wrong audience rejected (0.403917ms)
+✔ expired session rejected (0.346541ms)
+✔ altered signed envelope rejected (0.366875ms)
+✔ misrepresented effect rejected before signature check (0.378834ms)
+✔ unknown effect, duplicate JSON fields and noncanonical byte encoding rejected (0.11325ms)
+✔ duplicated signer cannot satisfy threshold (0.541333ms)
+✔ wrong signing key cannot impersonate a registered factor (0.621542ms)
+✔ unauthorized third signer rejected (0.444625ms)
+✔ policy rewriting rejected by signature verification (0.436333ms)
+✔ no global traffic privacy claim is made by the local seam (0.282958ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 155.800875

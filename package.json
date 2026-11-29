@@ -1,9 +1,11 @@
 {
-  "name":"@colony-technology/httpc-research",
-  "version":"0.1.0",
+  "name":"@colony-technology/httpc",
+  "version":"0.2.0",
   "private":true,
   "type":"module",
-  "description":"httpc protocol research and bounded authorization seam reference",
+  "description":"Private Aquarius computation certification transport",
   "engines":{"node":">=22"},
-  "scripts":{"test":"node --test test/*.test.mjs"}
+  "bin":{"httpc":"bin/httpc.mjs"},
+  "files":["src","bin","deploy","docs","proofs","acceptance","evidence","test","README.md","httpc.md","Dockerfile"],
+  "scripts":{"test":"node --test test/*.test.mjs","accept":"node acceptance/journey.mjs","demo":"sh deploy/demo.sh","prove":"lean proofs/Spine.lean"}
 }

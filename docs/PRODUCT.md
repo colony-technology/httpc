@@ -1,0 +1,32 @@
+# httpc private product protocol
+
+## Wire
+
+One HTTPS CONNECT tunnel targets a configured service alias. The client authenticates the ingress with its own trust root, then starts a second TLS 1.3 session inside that tunnel and authenticates the gateway with a different trust root. The gateway accepts POST /v1/compute with canonical JSON. Client-origin forwarding headers are rejected. The relay does not forward HTTP request headers to the gateway; it pipes encrypted TLS bytes to one configured upstream.
+
+The ingress knows the client address and configured gateway route. The gateway knows the ingress address and the operation. A fixed gateway is visible as a routing target to ingress. Colluding endpoints, global timing observations, tunnel sizes and stable approval rosters can reveal relationships. This deployment does not claim general unlinkability.
+
+## Operation
+
+Binary version 1:
+- one byte version, one byte register count, two bytes big-endian gate count;
+- register count bytes (values 0..11);
+- gate count groups of four bytes (control index, exchange index A, exchange index B, control value).
+
+All three indices must differ and lie within the register range. The operation length is exact; trailing data is rejected. The declared JSON program is independently compared with the decoded operation. No additional effect fields or operations are accepted.
+
+The signed request binds the version, audience, receiver, authority epoch, expiry, nonce, complete intent, raw bytes, pinned trust configuration hash and torsion transcript hash. Authority approvals are Ed25519 signatures over a domain-separated canonical request excluding the approvals array. The gateway fixes the roster and quorum; caller-selected keys or quorum are not accepted. It checks distinct public-key fingerprints, the configured workload limits, and exact recipient and epoch. The authority keys should reside on separate controlled devices in a real deployment.
+
+## Computation certificate
+
+The service reserves the nonce before execution. A successful result carries a domain-separated Ed25519 signature over the request hash, wire hash, torsion hash, issued time, audience, receiver, epoch, nonce, exact output and gate counts. The client verifies all bindings and the historical authority approvals. It verifies the output by inverse execution on CRT rails, rather than trusting the gateway's assertion. The issuance time is a signed service statement, not a trusted external timestamp.
+
+Nonce reservation is an exclusive file create with file flush. Persistence is demonstrated across a gateway restart with the same directory. Replicated gateways require a shared atomic reservation store and failover tests. A failed operation consumes its nonce. Use a new authorized request for retry. Keep old trust snapshots to verify historical receipts; change the authority epoch and keys when revoking authority.
+
+## Limits and threat model
+
+Bounded gate and register counts, body size, transport idle timeouts and relay tunnel lifetime/byte limits constrain this preview. Ingress provides a fixed-destination route; a provider must add authentication/abuse controls and rate limits before external exposure. No shell, arbitrary fetch or arbitrary operation is present.
+
+The existing pricklypair integer primitive is vendored for this build, not silently replaced with a generic approval wrapper. The gateway runs it before execution. The signing CLI exercises software-key authority; the live pricklypair physical checkpoint and grant issuance integration remains a release gate.
+
+The original architecture and claims register are preserved for the research programme. The current transport is HTTPS CONNECT plus nested TLS, not an RFC 9458 OHTTP or MASQUE implementation. Standard ECH, post-quantum handshake negotiation, blind issuance, padding, batching and independent multi-operator evidence must be accepted separately.

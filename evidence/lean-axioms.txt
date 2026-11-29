@@ -1,0 +1,9 @@
+
+> @colony-technology/httpc@0.2.0 prove
+> lean proofs/Spine.lean
+
+'Httpc.project_gate' depends on axioms: [propext, Quot.sound]
+'Httpc.output_unique' depends on axioms: [propext]
+'Httpc.crt12' depends on axioms: [propext, Quot.sound]
+'Httpc.gate_involutive' depends on axioms: [propext, Quot.sound]
+'Httpc.reverse_run' depends on axioms: [propext]
