@@ -1,0 +1,4 @@
+'Httpc.Conjugate.trace_conjugacy' does not depend on any axioms
+'Httpc.Conjugate.future_equivalence' does not depend on any axioms
+'Httpc.Conjugate.compose_assoc' depends on axioms: [propext, Quot.sound]
+'Httpc.Conjugate.repeat_add' depends on axioms: [propext, Quot.sound]

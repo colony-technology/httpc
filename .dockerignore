@@ -3,3 +3,4 @@ demo-state
 node_modules
 *.key
 *.pem
+custody-state

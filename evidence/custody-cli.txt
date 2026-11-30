@@ -1,0 +1,5 @@
+initialized four separate role directories
+blind credential issued; independently verified policy transition
+verified text/html 61 bytes
+content proof rejected
+PASS three independent role processes and first custody CLI

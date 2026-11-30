@@ -1,5 +1,11 @@
 # httpc
 
+## 0.3 | Conjugate custody
+
+The fundamental primitive is exact preservation of an authorized observation across state contraction, private credential issuance and execution. The first native custody client obtains a blind, operation-bound credential, verifies the authority transition against a pinned quotient root, and retrieves independently verified HTML through a fixed-size HPKE envelope.
+
+Read [the conjugate primitive](docs/CONJUGATE.md) and [the first client](deploy/CUSTODY.md). Reproduce with npm ci, npm run accept:custody and npm run demo:custody. The original 0.2 computation lane below remains intact.
+
 HyperText Transfer Protocol Conjugate.
 
 Private product build: an authorized computation request enters through an encrypted relay, crosses a semantic and torsion seam, executes on a contracted Aquarius state spine, and returns a certificate that the client can check against the original operation.
@@ -8,7 +14,7 @@ The original owner's concept remains in [httpc.md](httpc.md). The previous 0.1 r
 
 ## Run
 
-Node.js 22 or later, OpenSSL for the local certificate fixture. No npm dependencies.
+Node.js 22 or later, OpenSSL for the local certificate fixture. The 0.2 lane uses built-in Node modules; 0.3 uses locked cryptographic libraries.
 
     npm test
     npm run accept

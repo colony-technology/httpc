@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "complete minimal policy quotient",
+      "status": "PASS",
+      "states": 4160,
+      "classes": 2884,
+      "edges": 33280,
+      "refinement_rounds": 66,
+      "root": "97b1e2eb78b44604b139e508ac5f606d210c8c2e142059626a4e9e385eb2cb2a",
+      "compile_and_check_ms": 244.921
+    },
+    {
+      "name": "corrupt quotient rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "exact repeated policy transition",
+      "status": "PASS",
+      "logical_steps": "1000000000000",
+      "table_lookups": 13,
+      "accepted": "64",
+      "prechecked_entries": 152852
+    },
+    {
+      "name": "blind issuance and reverse-order private web reads",
+      "status": "PASS",
+      "first_read_ms": 17.245,
+      "request_bytes": 4144,
+      "response_bytes": 16412,
+      "ingress_peer": "::1",
+      "gateway_peer": "127.0.0.1",
+      "manifest_root": "88034a5dd3656b98e52d8899838178b92980213d71dca6ce3adbae6bea58c96b"
+    },
+    {
+      "name": "one-use token replay rejected across new HPKE context",
+      "status": "PASS"
+    },
+    {
+      "name": "blind ticket bound to exact intended resource",
+      "status": "PASS"
+    },
+    {
+      "name": "blind issuance replay rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "compiled quotient enforces issue budget",
+      "status": "PASS"
+    },
+    {
+      "name": "issuer scope denied",
+      "status": "PASS"
+    },
+    {
+      "name": "forged blind credential rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "unauthorized issue signature rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "suspend resume revoke lifecycle enforced at issuance",
+      "status": "PASS"
+    },
+    {
+      "name": "issuer transition receipts verified against pinned quotient root; validly signed false transition rejected",
+      "status": "PASS",
+      "root": "4bb51be3acad238ce61d4f373f0b341dfa3bd9df06ebb7c7c8dc150d6c8b8db6",
+      "classes": 2884
+    },
+    {
+      "name": "quota and revocation survive issuer restart",
+      "status": "PASS"
+    },
+    {
+      "name": "fresh encapsulations and tampered request rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "independent binary operation and torsion seam rejects substitution",
+      "status": "PASS"
+    },
+    {
+      "name": "equal-size accept and reject responses",
+      "status": "PASS"
+    },
+    {
+      "name": "incorrect content fails pinned root verification",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid Merkle path rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "response AEAD tamper rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "spent token survives gateway restart",
+      "status": "PASS"
+    },
+    {
+      "name": "real gateway with legitimate encryption key cannot substitute committed content",
+      "status": "PASS"
+    }
+  ],
+  "scope": "loopback issuer, IPv6 ingress and IPv4 gateway; RFC 9180 HPKE and RFC 9474 blind RSA; fixed frames; pinned static content; persistent single-writer issuer state; no live independent operators"
+}

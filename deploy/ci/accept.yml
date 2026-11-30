@@ -10,6 +10,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm ci
       - run: npm test
       - run: npm run accept
       - run: npm run demo
+      - run: npm run accept:custody
+      - run: npm run demo:custody

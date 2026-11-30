@@ -4,3 +4,4 @@ demo-state/
 *.pem
 *.db
 *.sqlite
+custody-state/
