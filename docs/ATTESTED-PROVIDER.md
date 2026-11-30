@@ -28,3 +28,11 @@ Attestation describes measured launch and platform state within its threat model
 5. Exercise lifecycle: private provision, attest, activate, rotate, revoke, destroy. Verify receipt keys cannot be reused across guests without explicit policy. Provisioning and billing remain provider-controlled.
 
 Status: interface and acceptance contract defined. No live httpc-to-SHC attestation integration or provisioning claimed. The original local transport remains the accepted runnable baseline.
+
+## Production service lifecycle evidence (operator report, 2026-11-29)
+
+The follow-up production journey reports: matching SNP measurement, debug disabled, secrets released after attestation; BGP propagation without disrupting existing prefixes; a paid fixture order through the real portal using internal credit; live WireGuard client with customer-specific egress and provider DNS; inbound port forwarding tested from multiple countries, unforwarded port closed; customer PTR propagation; suspend and unsuspend followed by re-handshake; OATH release chain PASS 11/11, hardware-rooted. This is a provider-reported receipt, not a locally reproduced result. Customer identifiers, network addresses and billing records are intentionally omitted.
+
+Map the existing provider lifecycle to httpc: provision an isolated guest; attest and bind its receipt and TLS keys; activate the scoped authority epoch; verify the authorized computation through the guest; suspend both transport admission and new operation authority on service suspension; re-attest and issue a fresh epoch before reactivation; revoke authority and release resources on cancellation. Check that stale receipts remain independently verifiable against their original trust snapshot while revoked authority cannot authorize new requests. OATH release evidence is a candidate provenance input; verify its format and signature chain before consuming it programmatically.
+
+The operator reports an address-allocation correction awaiting independent review and deployment, followed by cancellation testing. Public sales remain restricted; fixture accounting and commercial launch remain provider decisions. A pilot uses an explicitly allocated service, not the provider's order or billing workflow. No purchase, provisioning, public release, or provider-side change has been made.
