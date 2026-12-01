@@ -1,46 +1,61 @@
 # httpc
 
-## 0.3 | Conjugate custody
+**HyperText Transfer Protocol Conjugate**
 
-The fundamental primitive is exact preservation of an authorized observation across state contraction, private credential issuance and execution. The first native custody client obtains a blind, operation-bound credential, verifies the authority transition against a pinned quotient root, and retrieves independently verified HTML through a fixed-size HPKE envelope.
+Authority, operation and observation, bound across the network.
 
-Read [the conjugate primitive](docs/CONJUGATE.md) and [the first client](deploy/CUSTODY.md). Reproduce with npm ci, npm run accept:custody and npm run demo:custody. The original 0.2 computation lane below remains intact.
+httpc preserves the observable effect of an authorized operation across different representations and execution environments. Its conjugate primitive connects exact state contraction, private credential issuance, independently decoded intent and verifiable results.
 
-HyperText Transfer Protocol Conjugate.
+The first custody client retrieves committed web content through blind, one-use credentials and an encrypted ingress. The computation client verifies reversible programs independently of the machine executing them.
 
-Private product build: an authorized computation request enters through an encrypted relay, crosses a semantic and torsion seam, executes on a contracted Aquarius state spine, and returns a certificate that the client can check against the original operation.
+## Install
 
-The original owner's concept remains in [httpc.md](httpc.md). The previous 0.1 reference remains intact under src/seam.mjs and test/.
+Requires Node.js 22 or later and OpenSSL. Lean 4.33.1 checks the mathematical proofs.
 
-## Run
+    git clone https://github.com/colony-technology/httpc.git
+    cd httpc
+    npm ci
+    npm run demo:custody
+    npm run demo
 
-Node.js 22 or later, OpenSSL for the local certificate fixture. The 0.2 lane uses built-in Node modules; 0.3 uses locked cryptographic libraries.
+## The primitive
+
+For a state transition F(s,a) = (o,t), the retained transition G satisfies G(π(s),a) = (o,π(t)). All finite observable traces are preserved under this projection.
+
+The authority engine compiles the minimal observable quotient. The issuer commits its transition table; the client verifies each issuance against that commitment. A blind credential binds the authorized read to its exact operation. The gateway independently decodes the operation, checks its mirror commitment and returns a content proof.
+
+## Results
+
+| Measurement | Result |
+|---|---:|
+| Authorization states | 4,160 → 2,884 |
+| Source transitions independently checked | 33,280 |
+| Repeated logical transitions summarized | 10¹² in 13 table lookups, after precomputation |
+| Finite reversible gate cases | 20,736 |
+| Custody acceptance | 22/22 |
+| Computation acceptance | 24/24 |
+| Original regression tests | 14/14 |
+| Lean declarations | 9 |
+
+The repeated-transition measurement describes exact logical composition, not network requests. The custody and computation journeys run through local sockets; the custody client retrieves committed HTML.
+
+## Verify
 
     npm test
     npm run accept
-    lean proofs/Spine.lean
-    npm run demo
+    npm run accept:custody
+    npm run prove
 
-The demo starts two processes on loopback, obtains distinct software approvals, sends the request across both TLS sessions, verifies the returned computation and rejects replay. It removes its local keys and stops its processes at exit.
+## Specification
 
-## Product components
+- [Conjugate primitive](docs/CONJUGATE.md)
+- [First custody client](deploy/CUSTODY.md)
+- [Computation protocol](docs/PRODUCT.md)
+- [Aquarius mathematical transfer](docs/AQUARIUS.md)
+- [Attested provider profile](docs/ATTESTED-PROVIDER.md)
+- [Acceptance evidence](evidence/)
+- [Original design](httpc.md)
 
-- Client CLI: prepare a byte-exact operation, obtain independent approvals, submit, verify offline.
-- Authority: pinned independent Ed25519 keys, quorum, operation scope, epoch, expiry and one-use nonce. The recovered pricklypair primitive supplies the exact integer torsion field, mirrored state, policy dual and semantic seam.
-- Relay: fixed-destination TLS 1.3 CONNECT. Outer TLS terminates at ingress; inner TLS terminates at the gateway. The relay cannot read the inner request.
-- Gateway: strict binary decoding, pinned trust roster, policy checks, durable one-use nonce reservation, contracted execution, independent inverse check, signed receipt.
-- Verifier: independently checks the signed request and receipt, then reconstructs the original state by inverse execution on separate Z/3 and Z/4 residue rails. A valid signature over a false result fails the computation check.
-- Proof: formal CRT reconstruction, projected gate commutation, involution, reverse execution and output uniqueness.
-- Provider pack: source, private installation and deployment instructions, container template, acceptance journey, evidence and provenance.
+The next network implementation connects independently operated relays, attested providers, dynamic web operations and browser clients. The objective is a native web protocol for verifiable operations and private communication.
 
-The initial executable workload is a bounded Z/12 controlled-swap program. It supports 3–64 registers and up to 4,096 gates, with tighter limits set by the authority configuration. The gateway exposes only the authorized compute endpoint. It is not a general proxy.
-
-## Research
-
-Aquarius A0, A14 and A18 give the mathematical bridge from a full state to an exact retained representation and from one form factor to another. httpc applies that bridge to the separation between execution and verification. See [research transfer](docs/AQUARIUS.md) and [protocol](docs/PRODUCT.md).
-
-## Status
-
-Private integration preview. The original full internet protocol remains the research direction. The measured local transport, exact computation checks and formal algebra have reproducible receipts. Independent provider deployment, anonymous credentials, full-tunnel MASQUE/OHTTP, traffic-shaping and correlation measurements, live physical authority integration, post-quantum interop and an external security review are separate release gates.
-
-No public deployment or billing is part of this pack.
+[License](LICENSE) · [Citation](CITATION.cff) · [Security](SECURITY.md)

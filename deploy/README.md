@@ -26,10 +26,10 @@ Client and independent authority workflow:
     httpc submit client.json authorized.json receipt.json
     httpc verify trust.json authorized.json receipt.json
 
-Install the CLI from the private checkout with npm link, or use node bin/httpc.mjs for every command. The CLI writes new files only. Transfer the exact request to each independent authority through the operator's authorized channel and return only the approval JSON, never a private key.
+Install the CLI from the checkout with npm link, or use node bin/httpc.mjs for every command. The CLI writes new files only. Transfer the exact request to each independent authority through the operator's authorized channel and return only the approval JSON, never a private key.
 
 Container template: build Dockerfile once, run gateway and relay with their own read-only configuration mounts and a writable gateway-only replay mount. Do not copy keys into the image. The container template is supplied for private pilot integration; the recorded acceptance journey uses native Node processes on loopback, not containers.
 
 Rollback: stop both services, retain the replay volume, revoke the affected authority epoch, restore the prior trust snapshot only for receipt verification. No website, package registry or public worker deploy is performed by this pack.
 
-CI: deploy/ci/accept.yml is the private GitHub Actions workflow template. The installed GitHub credential permits repository updates but does not have workflow scope. An authorized workflow maintainer can place it at .github/workflows/accept.yml to activate CI. The local acceptance receipt is independent of that activation.
+CI: deploy/ci/accept.yml is the GitHub Actions workflow template. Place it at .github/workflows/accept.yml to activate CI. The local acceptance receipt is independent of that activation.

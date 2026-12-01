@@ -1,6 +1,8 @@
 # httpc — The Next-Generation Internet Protocol
 ## Physics-Native Security, Privacy, and Identity Protection
 
+Original design. Current implementation: [conjugate protocol](docs/CONJUGATE.md) and [computation protocol](docs/PRODUCT.md).
+
 ---
 
 ## Executive Summary
@@ -277,7 +279,7 @@ The **quantum access compiler** (from pricklypair research) partitions any autho
 
 ---
 
-## Security Theorems (Formally Verifiable)
+## Security objectives
 
 1. **Identity Masking Theorem**: No polynomial-time network observer can distinguish httpc traffic from random noise without possessing both dipole halves.
 

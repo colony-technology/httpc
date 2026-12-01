@@ -16,4 +16,6 @@ The original author proposal is preserved in `httpc.md`; this table gives every 
 | Quantum-token/no-cloning physical root | Research only | Hardware experiments, formal protocol |
 | Production httpc network, browser upgrade and VPN replacement | Product direction | Working transport, deployment/compatibility measurements and external security audit |
 
-**Release wording:** “intent-aware private transport research, with executable operation-bound authorization reference.” The design aims to reduce linkability and agent credential exposure. Claims of mathematically guaranteed anonymity, universal anti-amplification, physical quantum security or standards compliance await proof.
+## Version 0.3.0
+
+The exact finite-trace preservation theorem, checked quotient, blind issuance, fixed-size envelopes and committed-content retrieval are implemented and reproduced in [the custody acceptance journey](../evidence/conjugate-journey.json). The computation journey remains in [its acceptance record](../evidence/journey.json).
