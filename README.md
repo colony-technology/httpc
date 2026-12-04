@@ -58,4 +58,12 @@ The repeated-transition measurement describes exact logical composition, not net
 
 The next network implementation connects independently operated relays, attested providers, dynamic web operations and browser clients. The objective is a native web protocol for verifiable operations and private communication.
 
+## Connected Stack
+
+- **minefield** (shared-state Bitcoin soft-fork BIP v0.4.1 and `HTTPC02` `4,096`-byte bidirectional air-gap): `https://github.com/colony-technology/minefield`
+- **particleaccelerator** (Softspace v2 Metal and CUDA virtual particle ASICs): `https://github.com/colony-technology/particleaccelerator`
+- **pricklypair** (keyless boundary authority and mirror policy algebra): `https://github.com/colony-technology/pricklypair`
+- **softspace** (IETF `draft-lmtlssss-softspace-00`, Zenodo DOI `10.5281/zenodo.24782017`): `https://github.com/colony-technology/softspace`
+- **aquarius** (Paper 1.9.0, `159` Lean 4.35.0 declarations, DOI `10.5281/zenodo.24807975`): `https://github.com/aquariuslab/aquarius`
+
 [License](LICENSE) · [Citation](CITATION.cff) · [Security](SECURITY.md)
