@@ -60,8 +60,7 @@ The next network implementation connects independently operated relays, attested
 
 ## Connected Stack
 
-- **minefield** (shared-state Bitcoin soft-fork BIP v0.4.1 and `HTTPC02` `4,096`-byte bidirectional air-gap): `https://github.com/colony-technology/minefield`
-- **particleaccelerator** (Softspace v2 Metal and CUDA virtual particle ASICs): `https://github.com/colony-technology/particleaccelerator`
+- **minefield** (shared-state Bitcoin soft-fork BIP v0.4.1, co-rotating `184`-byte binary `HTTPC02` `0x80020000` air-gap with `O(log2 delta_k)` binary lifting, and Zenodo DOI `10.5281/zenodo.24793002`): `https://github.com/colony-technology/minefield`
 - **pricklypair** (keyless boundary authority and mirror policy algebra): `https://github.com/colony-technology/pricklypair`
 - **softspace** (IETF `draft-lmtlssss-softspace-00`, Zenodo DOI `10.5281/zenodo.24782017`): `https://github.com/colony-technology/softspace`
 - **aquarius** (Paper 1.9.0, `159` Lean 4.35.0 declarations, DOI `10.5281/zenodo.24807975`): `https://github.com/aquariuslab/aquarius`
