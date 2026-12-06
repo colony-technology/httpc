@@ -65,6 +65,7 @@ The next network implementation connects independently operated relays, attested
 - **frac** (native Linux on Softspace built on Omarchy with BIOS 3-stage boot and elastic `10^15` B cavity paging): `https://github.com/colony-technology/frac`
 - **pricklypair** (keyless boundary authority and mirror policy algebra): `https://github.com/colony-technology/pricklypair`
 - **softspace** (IETF `draft-lmtlssss-softspace-00`, Zenodo DOI `10.5281/zenodo.24782017`): `https://github.com/colony-technology/softspace`
+- **speedrunpapi** (local universal engine for building and verifying exact native programs in Softspace): `https://github.com/colony-technology/speedrunpapi`
 - **aquarius** (Paper 2.1.0, `274` Lean 4.35.0 declarations across `21` modules, Theorems `A0–A25`, Concept DOI `10.5281/zenodo.24620018`): `https://github.com/aquariuslab/aquarius`
 
 [License](LICENSE) · [Citation](CITATION.cff) · [Security](SECURITY.md)

@@ -262,7 +262,7 @@ The **quantum access compiler** (from pricklypair research) partitions any autho
 - **Operator-controlled**: Runs on your infrastructure (Cloudflare Workers, Fly.io, bare metal, home server)
 - **No central key vault**: Long-term secrets never leave your device
 - **Agent-first**: AI agents receive scoped, time-bound, revocable delegations
-- **$7/month flat**: One price, no tiers, self-hosted license receipts
+- **open local/self-hosted software flat**: One price, no tiers, self-hosted license receipts
 
 ### Client Integration
 
@@ -335,7 +335,7 @@ python3 httpc.py
 | **2. Semantic Layer** | Months 3-5 | North/South/Seam, observation language, mirror witness, independent decoders |
 | **3. Authorization** | Months 5-7 | Physical root (FIDO/passkey/dice), policy engine, agent delegation, recovery |
 | **4. Hardening** | Months 7-9 | Kyber-1024, constant-time mixnet, formal verification (Lean), red team |
-| **5. Deployment** | Months 9-12 | Self-hosted worker, browser extensions, CLI/API, $7/month flat |
+| **5. Deployment** | Months 9-12 | Self-hosted worker, browser extensions, CLI/API, open local/self-hosted software flat |
 
 ---
 
